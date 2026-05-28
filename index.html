@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOPSHOP - Premium Affiliate Deals & Products</title>
+    <meta name="description" content="ROOPSHOP - Discover the best affiliate deals on electronics, fashion, mobiles, laptops, and more. Shop trending products from top marketplaces.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2874F0;
+            --dark-blue: #1E3A8A;
+            --light-blue: #E8F0FF;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --gray-medium: #AEAEAE;
+            --gray-dark: #212121;
+            --success-green: #31A24C;
+            --warning-orange: #FF9F43;
+            --danger-red: #E74C3C;
+            --gradient-blue: linear-gradient(135deg, #2874F0 0%, #1E3A8A 100%);
+            --gradient-orange: linear-gradient(135deg, #FF9F43 0%, #E67E22 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--gray-dark);
+            background-color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .search-container {
+            flex: 1;
+            margin: 0 40px;
+            display: flex;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-light);
+            border-radius: 4px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background-color: var(--gray-light);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background-color: var(--white);
+            box-shadow: 0 0 8px rgba(40, 116, 240, 0.2);
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            width: 100%;
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            border-top: none;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 100;
+            border-radius: 0 0 4px 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-suggestions.active {
+            display: block;
+        }
+
+        .suggestion-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+
+        .suggestion-item:hover {
+            background-color: var(--gray-light);
+            color: var(--primary-blue);
+        }
+
+        .search-wrapper {
+            position: relative;
+            flex: 1;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--gray-dark);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            color: var(--primary-blue);
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger-red);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-wrap: wrap;
+                padding: 10px 15px;
+            }
+
+            .search-container {
+                margin: 10px 0;
+                order: 3;
+                flex-basis: 100%;
+            }
+
+            .nav-right {
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+        }
+
+        /* Hero Banner Slider */
+        .hero-section {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-bottom: 40px;
+        }
+
+        .banner-slider {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .banner-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            padding: 40px 20px;
+        }
+
+        .banner-slide.active {
+            opacity: 1;
+        }
+
+        .banner-slide h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .banner-slide p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .banner-slide .badge {
+            display: inline-block;
+            background: var(--warning-orange);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .banner-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--white);
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 250px;
+            }
+
+            .banner-slide h1 {
+                font-size: 32px;
+            }
+
+            .banner-slide p {
+                font-size: 16px;
+            }
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 40px 20px;
+            background: var(--white);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--gray-dark);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: var(--gray-light);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .category-card:hover {
+            background: var(--light-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(40, 116, 240, 0.15);
+        }
+
+        .category-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .category-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-dark);
+        }
+
+        /* Features Section */
+        .features-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+            background: var(--white);
+            border-radius: 12px;
+        }
+
+        .feature-card {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: var(--gray-light);
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: var(--light-blue);
+            transform: translateY(-3px);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-right: 15px;
+        }
+
+        .feature-content h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--gray-dark);
+        }
+
+        .feature-content p {
+            font-size: 12px;
+            color: var(--gray-medium);
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 40px 20px;
+            background: var(--white);
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid var(--gray-light);
+            background: var(--white);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            color: var(--gray-dark);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            position: relative;
+            border: 1px solid var(--gray-light);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--danger-red);
+            color: var(--white);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-dark);
+            margin-bottom: 8px;
+            line-height: 1.4;
+            min-height: 32px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: #FFB800;
+            font-size: 12px;
+        }
+
+        .rating-count {
+            font-size: 12px;
+            color: var(--gray-medium);
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .price-new {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-dark);
+        }
+
+        .price-old {
+            font-size: 14px;
+            color: var(--gray-medium);
+            text-decoration: line-through;
+        }
+
+        .product-button {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .product-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(40, 116, 240, 0.3);
+        }
+
+        /* Flash Sale Section */
+        .flash-sale-section {
+            background: var(--gradient-orange);
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            border-radius: 12px;
+            color: var(--white);
+        }
+
+        .flash-sale-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .flash-sale-title {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .countdown-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 12px 16px;
+            border-radius: 6px;
+            min-width: 60px;
+        }
+
+        .countdown-number {
+            font-size: 24px;
+            font-weight: 700;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 10px;
+            margin-top: 4px;
+            opacity: 0.9;
+        }
+
+        .flash-sale-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .flash-sale-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .flash-sale-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .flash-sale-image {
+            width: 100%;
+            height: 140px;
+            background: var(--gray-light);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .flash-sale-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-dark);
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .flash-sale-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gray-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-dark);
+            color: var(--white);
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #BDBDBD;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-blue);
+        }
+
+        .footer-divider {
+            border-top: 1px solid #424242;
+            margin: 30px 0;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            color: #BDBDBD;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            color: var(--white);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: var(--primary-blue);
+            transform: scale(1.2);
+        }
+
+        /* Affiliates Notice */
+        .affiliate-notice {
+            background: var(--light-blue);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 13px;
+            color: var(--primary-blue);
+            text-align: center;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--gradient-blue);
+            color: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .scroll-to-top.active {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            .flash-sale-section {
+                padding: 30px 15px;
+            }
+
+            .countdown {
+                gap: 8px;
+            }
+
+            .countdown-item {
+                min-width: 50px;
+                padding: 8px 10px;
+            }
+
+            .countdown-number {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="navbar">
+            <div class="logo">🛍️ ROOPSHOP</div>
+            <div class="search-wrapper" style="flex: 1; margin: 0 40px; max-width: 500px;">
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput" 
+                    placeholder="Search products, brands, offers..."
+                >
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+            <div class="nav-right">
+                <div class="nav-item" onclick="smoothScroll('#categories')">Categories</div>
+                <div class="nav-item" onclick="smoothScroll('#trending')">Trending</div>
+                <div class="nav-item" onclick="smoothScroll('#deals')">Deals</div>
+                <div class="cart-icon" onclick="showCartNotification()">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Slider -->
+    <section class="hero-section">
+        <div class="banner-slider" id="bannerSlider">
+            <div class="banner-slide active">
+                <span class="badge">Flash Sale</span>
+                <h1>Up to 70% OFF</h1>
+                <p>Biggest deals on trending products</p>
+            </div>
+            <div class="banner-slide">
+                <span class="badge">Best Sellers</span>
+                <h1>Premium Quality</h1>
+                <p>Shop from top affiliate marketplaces</p>
+            </div>
+            <div class="banner-slide">
+                <span class="badge">Limited Time</span>
+                <h1>Exclusive Offers</h1>
+                <p>Don't miss out on amazing deals</p>
+            </div>
+            <div class="banner-slide">
+                <span class="badge">New Arrivals</span>
+                <h1>Latest Products</h1>
+                <p>Discover the newest tech & fashion</p>
+            </div>
+            <div class="banner-controls" id="bannerControls"></div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="section-title">Shop by Category</div>
+        <div class="categories-grid">
+            <div class="category-card" onclick="filterByCategory('Mobiles')">
+                <div class="category-icon">📱</div>
+                <div class="category-name">Mobiles</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Laptops')">
+                <div class="category-icon">💻</div>
+                <div class="category-name">Laptops</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Gaming')">
+                <div class="category-icon">🎮</div>
+                <div class="category-name">Gaming</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Fashion')">
+                <div class="category-icon">👕</div>
+                <div class="category-name">Fashion</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Electronics')">
+                <div class="category-icon">⚡</div>
+                <div class="category-name">Electronics</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Health')">
+                <div class="category-icon">💊</div>
+                <div class="category-name">Health</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Home')">
+                <div class="category-icon">🏠</div>
+                <div class="category-name">Home</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('Beauty')">
+                <div class="category-icon">💄</div>
+                <div class="category-name">Beauty</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <div style="max-width: 1400px; margin: 0 auto; padding: 0 20px;">
+        <div class="features-section">
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <div class="feature-content">
+                    <h3>Trusted Deals</h3>
+                    <p>Verified affiliate products</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <div class="feature-content">
+                    <h3>Fast Browsing</h3>
+                    <p>Lightning quick search</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <div class="feature-content">
+                    <h3>Affiliate Offers</h3>
+                    <p>Best marketplace prices</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <div class="feature-content">
+                    <h3>Best Discounts</h3>
+                    <p>Daily exclusive deals</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <div class="feature-content">
+                    <h3>Daily Updates</h3>
+                    <p>New products every day</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trending Products -->
+    <section class="products-section" id="trending">
+        <div class="affiliate-notice">
+            💡 ROOPSHOP is an affiliate marketing platform. Click "View Product" to shop from verified marketplaces.
+        </div>
+        <div class="section-header">
+            <div class="section-title" style="margin: 0;">Trending Products</div>
+        </div>
+        <div class="products-grid" id="trendingProducts"></div>
+    </section>
+
+    <!-- Flash Sale Section -->
+    <section style="padding: 0 20px; margin-bottom: 40px;">
+        <div class="flash-sale-section" id="deals">
+            <div class="flash-sale-header">
+                <h2 class="flash-sale-title">🔥 Flash Sale Ends In</h2>
+                <div class="countdown" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">0</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">0</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">0</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">0</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flash-sale-products" id="flashSaleProducts"></div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="products-section">
+        <div class="section-header">
+            <div class="section-title" style="margin: 0;">Best Sellers</div>
+        </div>
+        <div class="products-grid" id="bestSellers"></div>
+    </section>
+
+    <!-- Recommended Products -->
+    <section class="products-section">
+        <div class="section-header">
+            <div class="section-title" style="margin: 0;">Recommended For You</div>
+        </div>
+        <div class="products-grid" id="recommended"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>About ROOPSHOP</h4>
+                    <p style="font-size: 14px; color: #BDBDBD; line-height: 1.6;">
+                        ROOPSHOP is your ultimate affiliate marketplace for discovering the best deals on products from top retailers including Amazon, Flipkart, Meesho, and more.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#trending">Trending Products</a></li>
+                        <li><a href="#deals">Flash Sales</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#footer">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#" onclick="filterByCategory('Mobiles')">Mobiles & Tablets</a></li>
+                        <li><a href="#" onclick="filterByCategory('Laptops')">Laptops & Computers</a></li>
+                        <li><a href="#" onclick="filterByCategory('Electronics')">Electronics</a></li>
+                        <li><a href="#" onclick="filterByCategory('Fashion')">Fashion & Apparel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <div class="social-link" onclick="alert('Follow us on Facebook')">f</div>
+                        <div class="social-link" onclick="alert('Follow us on Twitter')">𝕏</div>
+                        <div class="social-link" onclick="alert('Follow us on Instagram')">📷</div>
+                        <div class="social-link" onclick="alert('Follow us on YouTube')">▶️</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-section">
+                <h4>Important Information</h4>
+                <ul>
+                    <li><a href="#" onclick="showModal('Privacy Policy')">Privacy Policy</a></li>
+                    <li><a href="#" onclick="showModal('Terms & Conditions')">Terms & Conditions</a></li>
+                    <li><a href="#" onclick="showModal('Affiliate Disclaimer')">Affiliate Disclaimer</a></li>
+                    <li><a href="#" onclick="showModal('Contact')">Contact Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom" id="footer">
+                <div>&copy; 2026 ROOPSHOP. All rights reserved.</div>
+                <div>ROOPSHOP is an affiliate marketing platform. We earn commissions from purchases made through our links.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Product Database
+        const products = [
+            {
+                id: 1,
+                title: "Samsung Galaxy S24 Ultra 256GB",
+                category: "Mobiles",
+                price: 129999,
+                oldPrice: 159999,
+                rating: 4.8,
+                reviews: 2543,
+                image: "📱",
+                affiliateLink: "https://amazon.in/s?k=Samsung+Galaxy+S24",
+                filename: "samsung-galaxy-s24-ultra-256gb.html"
+            },
+            {
+                id: 2,
+                title: "MacBook Air M3 13-inch",
+                category: "Laptops",
+                price: 129999,
+                oldPrice: 159999,
+                rating: 4.9,
+                reviews: 1892,
+                image: "💻",
+                affiliateLink: "https://amazon.in/s?k=MacBook+Air+M3",
+                filename: "macbook-air-m3-13-inch.html"
+            },
+            {
+                id: 3,
+                title: "Sony WH-1000XM5 Headphones",
+                category: "Electronics",
+                price: 29999,
+                oldPrice: 39999,
+                rating: 4.7,
+                reviews: 5421,
+                image: "🎧",
+                affiliateLink: "https://flipkart.com/search?q=Sony+WH-1000XM5",
+                filename: "sony-wh-1000xm5-headphones.html"
+            },
+            {
+                id: 4,
+                title: "Nike Air Max 90 Running Shoes",
+                category: "Fashion",
+                price: 8999,
+                oldPrice: 12999,
+                rating: 4.6,
+                reviews: 3214,
+                image: "👟",
+                affiliateLink: "https://flipkart.com/search?q=Nike+Air+Max+90",
+                filename: "nike-air-max-90-running-shoes.html"
+            },
+            {
+                id: 5,
+                title: "iPhone 15 Pro 256GB",
+                category: "Mobiles",
+                price: 139999,
+                oldPrice: 169999,
+                rating: 4.9,
+                reviews: 4156,
+                image: "📱",
+                affiliateLink: "https://amazon.in/s?k=iPhone+15+Pro",
+                filename: "iphone-15-pro-256gb.html"
+            },
+            {
+                id: 6,
+                title: "ASUS TUF Gaming Laptop RTX 4060",
+                category: "Gaming",
+                price: 89999,
+                oldPrice: 119999,
+                rating: 4.8,
+                reviews: 2890,
+                image: "🎮",
+                affiliateLink: "https://flipkart.com/search?q=ASUS+TUF+Gaming+Laptop",
+                filename: "asus-tuf-gaming-laptop-rtx-4060.html"
+            },
+            {
+                id: 7,
+                title: "Dyson V15 Vacuum Cleaner",
+                category: "Home",
+                price: 59999,
+                oldPrice: 79999,
+                rating: 4.7,
+                reviews: 1456,
+                image: "🏠",
+                affiliateLink: "https://amazon.in/s?k=Dyson+V15+Vacuum",
+                filename: "dyson-v15-vacuum-cleaner.html"
+            },
+            {
+                id: 8,
+                title: "Philips Sonicare Electric Toothbrush",
+                category: "Health",
+                price: 4499,
+                oldPrice: 6999,
+                rating: 4.5,
+                reviews: 2187,
+                image: "💊",
+                affiliateLink: "https://amazon.in/s?k=Philips+Sonicare+Toothbrush",
+                filename: "philips-sonicare-electric-toothbrush.html"
+            },
+            {
+                id: 9,
+                title: "Loreal Paris Face Serum",
+                category: "Beauty",
+                price: 1299,
+                oldPrice: 1899,
+                rating: 4.4,
+                reviews: 1623,
+                image: "💄",
+                affiliateLink: "https://meesho.com/search?q=Loreal+Paris+Serum",
+                filename: "loreal-paris-face-serum.html"
+            },
+            {
+                id: 10,
+                title: "Oneplus 12 5G 256GB",
+                category: "Mobiles",
+                price: 49999,
+                oldPrice: 64999,
+                rating: 4.7,
+                reviews: 3245,
+                image: "📱",
+                affiliateLink: "https://flipkart.com/search?q=Oneplus+12",
+                filename: "oneplus-12-5g-256gb.html"
+            },
+            {
+                id: 11,
+                title: "HP Pavilion x360 Convertible",
+                category: "Laptops",
+                price: 54999,
+                oldPrice: 79999,
+                rating: 4.6,
+                reviews: 1834,
+                image: "💻",
+                affiliateLink: "https://flipkart.com/search?q=HP+Pavilion+x360",
+                filename: "hp-pavilion-x360-convertible.html"
+            },
+            {
+                id: 12,
+                title: "Puma Essential Track Suit",
+                category: "Fashion",
+                price: 2499,
+                oldPrice: 4999,
+                rating: 4.5,
+                reviews: 2456,
+                image: "👕",
+                affiliateLink: "https://meesho.com/search?q=Puma+Track+Suit",
+                filename: "puma-essential-track-suit.html"
+            },
+            {
+                id: 13,
+                title: "Canon EOS R6 Mirrorless Camera",
+                category: "Electronics",
+                price: 199999,
+                oldPrice: 249999,
+                rating: 4.9,
+                reviews: 892,
+                image: "📷",
+                affiliateLink: "https://amazon.in/s?k=Canon+EOS+R6",
+                filename: "canon-eos-r6-mirrorless-camera.html"
+            },
+            {
+                id: 14,
+                title: "Lenovo Gaming Legion Laptop",
+                category: "Gaming",
+                price: 99999,
+                oldPrice: 139999,
+                rating: 4.8,
+                reviews: 3467,
+                image: "🎮",
+                affiliateLink: "https://flipkart.com/search?q=Lenovo+Legion+Gaming",
+                filename: "lenovo-gaming-legion-laptop.html"
+            },
+            {
+                id: 15,
+                title: "Xiaomi Mi Air Purifier",
+                category: "Home",
+                price: 12999,
+                oldPrice: 19999,
+                rating: 4.6,
+                reviews: 1245,
+                image: "🏠",
+                affiliateLink: "https://amazon.in/s?k=Xiaomi+Air+Purifier",
+                filename: "xiaomi-mi-air-purifier.html"
+            },
+            {
+                id: 16,
+                title: "Fitbit Charge 6 Smart Watch",
+                category: "Health",
+                price: 14999,
+                oldPrice: 19999,
+                rating: 4.5,
+                reviews: 2134,
+                image: "⌚",
+                affiliateLink: "https://flipkart.com/search?q=Fitbit+Charge+6",
+                filename: "fitbit-charge-6-smart-watch.html"
+            }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeBannerSlider();
+            initializeSearch();
+            loadProductGrid('trendingProducts', products.sort((a, b) => b.reviews - a.reviews).slice(0, 8));
+            loadFlashSaleProducts();
+            loadProductGrid('bestSellers', products.filter(p => p.rating >= 4.7).slice(0, 8));
+            loadProductGrid('recommended', products.slice(0, 8));
+            startCountdown();
+            initializeScrollToTop();
+        });
+
+        // Banner Slider
+        function initializeBannerSlider() {
+            const slides = document.querySelectorAll('.banner-slide');
+            const controlsContainer = document.getElementById('bannerControls');
+            let currentSlide = 0;
+
+            // Create dots
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (index === 0) dot.classList.add('active');
+                dot.onclick = () => goToSlide(index);
+                controlsContainer.appendChild(dot);
+            });
+
+            function showSlide(n) {
+                slides[currentSlide].classList.remove('active');
+                document.querySelectorAll('.dot')[currentSlide].classList.remove('active');
+                currentSlide = (n + slides.length) % slides.length;
+                slides[currentSlide].classList.add('active');
+                document.querySelectorAll('.dot')[currentSlide].classList.add('active');
+            }
+
+            function goToSlide(n) {
+                showSlide(n);
+            }
+
+            setInterval(() => {
+                showSlide(currentSlide + 1);
+            }, 5000);
+        }
+
+        // Search Functionality
+        function initializeSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const searchSuggestions = document.getElementById('searchSuggestions');
+
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase();
+                
+                if (query.length === 0) {
+                    searchSuggestions.classList.remove('active');
+                    return;
+                }
+
+                const matches = products.filter(p => 
+                    p.title.toLowerCase().includes(query) ||
+                    p.category.toLowerCase().includes(query)
+                );
+
+                searchSuggestions.innerHTML = matches.map(product => `
+                    <div class="suggestion-item" onclick="filterBySearch('${product.title}')">
+                        ${product.image} ${product.title}
+                    </div>
+                `).join('');
+
+                if (matches.length > 0) {
+                    searchSuggestions.classList.add('active');
+                } else {
+                    searchSuggestions.classList.remove('active');
+                }
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.search-wrapper')) {
+                    searchSuggestions.classList.remove('active');
+                }
+            });
+        }
+
+        // Load Product Grid
+        function loadProductGrid(elementId, productsToShow) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = productsToShow.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        ${product.image}
+                        <div class="discount-badge">${Math.round((1 - product.price/product.oldPrice) * 100)}% OFF</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${product.title}</div>
+                        <div class="product-rating">
+                            <span class="stars">⭐ ${product.rating}</span>
+                            <span class="rating-count">(${product.reviews})</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="price-new">₹${product.price.toLocaleString()}</span>
+                            <span class="price-old">₹${product.oldPrice.toLocaleString()}</span>
+                        </div>
+                        <a href="${product.filename}" class="product-button" onclick="addToCart(event)">
+                            🔗 View Product
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Flash Sale Products
+        function loadFlashSaleProducts() {
+            const container = document.getElementById('flashSaleProducts');
+            const saleProducts = products.filter(p => p.rating >= 4.6).slice(0, 6);
+            container.innerHTML = saleProducts.map(product => `
+                <div class="flash-sale-card">
+                    <div class="flash-sale-image">${product.image}</div>
+                    <div class="flash-sale-title">${product.title}</div>
+                    <div class="flash-sale-price">₹${product.price.toLocaleString()}</div>
+                    <a href="${product.filename}" class="product-button" style="margin-top: 8px;" onclick="addToCart(event)">
+                        🔗 View
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        // Filter Functions
+        function filterByCategory(category) {
+            const filtered = products.filter(p => p.category === category);
+            loadProductGrid('trendingProducts', filtered);
+            document.querySelector('.section-header').innerHTML = `<div class="section-title" style="margin: 0;">${category} Products</div>`;
+            smoothScroll('#trending');
+        }
+
+        function filterBySearch(searchTerm) {
+            const filtered = products.filter(p => p.title.toLowerCase().includes(searchTerm.toLowerCase()));
+            loadProductGrid('trendingProducts', filtered);
+            document.querySelector('.section-header').innerHTML = `<div class="section-title" style="margin: 0;">Search Results for "${searchTerm}"</div>`;
+            document.getElementById('searchSuggestions').classList.remove('active');
+            smoothScroll('#trending');
+        }
+
+        // Countdown Timer
+        function startCountdown() {
+            function updateCountdown() {
+                const endTime = new Date().getTime() + (24 * 60 * 60 * 1000);
+                
+                function calculate() {
+                    const now = new Date().getTime();
+                    const distance = endTime - now;
+
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    document.getElementById('days').textContent = String(days).padStart(2, '0');
+                    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+                }
+
+                calculate();
+                setInterval(calculate, 1000);
+            }
+
+            updateCountdown();
+        }
+
+        // Cart Management
+        function addToCart(event) {
+            const count = document.getElementById('cartCount');
+            let currentCount = parseInt(count.textContent);
+            count.textContent = currentCount + 1;
+        }
+
+        function showCartNotification() {
+            const count = document.getElementById('cartCount').textContent;
+            if (count > 0) {
+                alert(`You have ${count} products added!\n\nClick on product buttons to shop from our affiliate partners.`);
+            } else {
+                alert('Your browsing list is empty.\n\nClick "View Product" to add items!');
+            }
+        }
+
+        // Utility Functions
+        function smoothScroll(selector) {
+            document.querySelector(selector).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function initializeScrollToTop() {
+            const scrollBtn = document.getElementById('scrollToTop');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollBtn.classList.add('active');
+                } else {
+                    scrollBtn.classList.remove('active');
+                }
+            });
+        }
+
+        function showModal(title) {
+            let content = '';
+            switch(title) {
+                case 'Privacy Policy':
+                    content = 'Your privacy is important to us. ROOPSHOP does not collect any personal data from users. We only display affiliate product links.';
+                    break;
+                case 'Terms & Conditions':
+                    content = 'By using ROOPSHOP, you agree to shop through our affiliate links. All purchases are made directly with the marketplace partners.';
+                    break;
+                case 'Affiliate Disclaimer':
+                    content = 'ROOPSHOP is an affiliate marketing platform. We earn commissions from purchases made through our links at no extra cost to you.';
+                    break;
+                case 'Contact':
+                    content = 'Contact: support@roopshop.com\nPhone: +91-XXXX-XXXX-XX\nAddress: Digital Platform, India';
+                    break;
+            }
+            alert(`${title}\n\n${content}`);
+        }
+    </script>
+</body>
+</html>

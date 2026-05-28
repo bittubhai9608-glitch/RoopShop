@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone 15 Pro 256GB - ROOPSHOP</title>
+    <meta name="description" content="iPhone 15 Pro 256GB - Professional affiliate product page. Discover features, reviews, pricing and affiliate links from Amazon, Flipkart, and Meesho.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #2874F0;
+            --dark-blue: #1E3A8A;
+            --light-blue: #E8F0FF;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --gray-medium: #AEAEAE;
+            --gray-dark: #212121;
+            --success-green: #31A24C;
+            --warning-orange: #FF9F43;
+            --danger-red: #E74C3C;
+            --gradient-blue: linear-gradient(135deg, #2874F0 0%, #1E3A8A 100%);
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: var(--gray-dark); background-color: var(--gray-light); line-height: 1.6; }
+        header { background: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .navbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; max-width: 1400px; margin: 0 auto; }
+        .logo { font-size: 24px; font-weight: 800; background: var(--gradient-blue); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; cursor: pointer; letter-spacing: 1px; }
+        .breadcrumb { color: var(--gray-medium); font-size: 14px; }
+        .breadcrumb a { color: var(--primary-blue); text-decoration: none; cursor: pointer; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .product-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; background: var(--white); padding: 40px; border-radius: 12px; margin-bottom: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .product-image-section { display: flex; align-items: center; justify-content: center; background: var(--gray-light); border-radius: 12px; min-height: 400px; font-size: 120px; position: relative; overflow: hidden; }
+        .discount-badge-large { position: absolute; top: 20px; right: 20px; background: var(--danger-red); color: var(--white); padding: 12px 20px; border-radius: 6px; font-size: 18px; font-weight: 700; z-index: 10; }
+        .product-details-section { display: flex; flex-direction: column; justify-content: space-between; }
+        .product-title-hero { font-size: 28px; font-weight: 700; color: var(--gray-dark); margin-bottom: 15px; line-height: 1.4; }
+        .product-rating-hero { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .rating-stars { font-size: 16px; color: #FFB800; display: flex; gap: 3px; }
+        .rating-text { color: var(--gray-medium); font-size: 14px; }
+        .trust-badge { display: inline-flex; align-items: center; gap: 8px; background: #E8F5E9; padding: 8px 12px; border-radius: 6px; color: var(--success-green); font-size: 13px; font-weight: 600; }
+        .price-section-hero { background: var(--gray-light); padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .price-display { display: flex; align-items: baseline; gap: 15px; margin-bottom: 10px; }
+        .price-current { font-size: 32px; font-weight: 700; color: var(--gray-dark); }
+        .price-original { font-size: 18px; color: var(--gray-medium); text-decoration: line-through; }
+        .savings { color: var(--success-green); font-size: 14px; font-weight: 600; }
+        .availability { color: var(--success-green); font-size: 14px; margin-bottom: 15px; }
+        .cta-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .btn-primary { padding: 15px 20px; background: var(--gradient-blue); color: var(--white); border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(40,116,240,0.3); }
+        .affiliate-marketplaces { background: var(--light-blue); padding: 15px; border-radius: 8px; margin-top: 15px; }
+        .marketplace-title { font-size: 12px; color: var(--primary-blue); font-weight: 600; margin-bottom: 10px; }
+        .marketplace-links { display: flex; gap: 10px; flex-wrap: wrap; }
+        .marketplace-btn { padding: 8px 12px; background: var(--white); border: 1px solid var(--primary-blue); border-radius: 4px; color: var(--primary-blue); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; }
+        .marketplace-btn:hover { background: var(--primary-blue); color: var(--white); }
+        .section { background: var(--white); padding: 40px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .section-title { font-size: 24px; font-weight: 700; color: var(--gray-dark); margin-bottom: 20px; padding-bottom: 15px; border-bottom: 3px solid var(--primary-blue); }
+        .description-text { font-size: 15px; line-height: 1.8; color: var(--gray-dark); margin-bottom: 20px; }
+        .features-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .feature-item { display: flex; gap: 15px; padding: 15px; background: var(--gray-light); border-radius: 8px; align-items: flex-start; }
+        .feature-icon { font-size: 24px; flex-shrink: 0; margin-top: 3px; }
+        .feature-content h4 { font-size: 16px; font-weight: 600; color: var(--gray-dark); margin-bottom: 5px; }
+        .feature-content p { font-size: 13px; color: var(--gray-medium); line-height: 1.5; }
+        .trust-section { background: linear-gradient(135deg, #E8F0FF 0%, #F3F7FF 100%); border-left: 4px solid var(--primary-blue); padding: 25px; border-radius: 8px; margin-bottom: 20px; }
+        .trust-item { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .trust-item-icon { font-size: 20px; flex-shrink: 0; }
+        .trust-item-text { font-size: 14px; color: var(--gray-dark); }
+        .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .benefit-card { background: var(--gray-light); padding: 25px; border-radius: 12px; text-align: center; transition: all 0.3s ease; border: 2px solid transparent; }
+        .benefit-card:hover { border-color: var(--primary-blue); transform: translateY(-5px); box-shadow: 0 8px 16px rgba(40,116,240,0.1); }
+        .benefit-icon { font-size: 48px; margin-bottom: 15px; }
+        .benefit-title { font-size: 18px; font-weight: 600; color: var(--gray-dark); margin-bottom: 10px; }
+        .benefit-description { font-size: 14px; color: var(--gray-medium); line-height: 1.6; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .review-card { background: var(--gray-light); padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary-blue); }
+        .review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .review-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--primary-blue); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        .review-info h4 { font-size: 14px; font-weight: 600; color: var(--gray-dark); margin-bottom: 3px; }
+        .review-info p { font-size: 12px; color: var(--gray-medium); }
+        .review-rating { color: #FFB800; font-size: 14px; margin-bottom: 8px; }
+        .review-text { font-size: 14px; line-height: 1.6; color: var(--gray-dark); }
+        .comparison-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .comparison-table th, .comparison-table td { padding: 15px; text-align: left; border-bottom: 1px solid var(--gray-light); }
+        .comparison-table th { background: var(--light-blue); color: var(--primary-blue); font-weight: 600; font-size: 14px; }
+        .comparison-table tr:hover { background: var(--gray-light); }
+        .faq-container { max-width: 700px; }
+        .faq-item { border: 1px solid var(--gray-light); border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+        .faq-question { padding: 16px; background: var(--gray-light); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--gray-dark); transition: all 0.3s ease; user-select: none; }
+        .faq-question:hover { background: var(--light-blue); color: var(--primary-blue); }
+        .faq-toggle { font-size: 18px; transition: transform 0.3s ease; }
+        .faq-item.active .faq-toggle { transform: rotate(180deg); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: var(--white); }
+        .faq-item.active .faq-answer { max-height: 300px; padding: 16px; }
+        .faq-text { font-size: 14px; color: var(--gray-dark); line-height: 1.6; }
+        .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .spec-item { background: var(--gray-light); padding: 15px; border-radius: 8px; }
+        .spec-label { font-size: 12px; color: var(--gray-medium); font-weight: 600; margin-bottom: 5px; }
+        .spec-value { font-size: 15px; color: var(--gray-dark); font-weight: 600; }
+        footer { background: var(--gray-dark); color: var(--white); padding: 40px 20px; margin-top: 60px; }
+        .footer-content { max-width: 1400px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px; }
+        .footer-section h4 { font-size: 16px; margin-bottom: 15px; color: var(--white); }
+        .footer-section ul { list-style: none; }
+        .footer-section li { margin-bottom: 10px; }
+        .footer-section a { color: #BDBDBD; text-decoration: none; font-size: 14px; transition: color 0.3s ease; }
+        .footer-section a:hover { color: var(--primary-blue); }
+        .footer-divider { border-top: 1px solid #424242; margin: 30px 0; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 14px; color: #BDBDBD; }
+        @media (max-width: 768px) { .product-hero { grid-template-columns: 1fr; padding: 20px; gap: 20px; } .product-title-hero { font-size: 22px; } .price-current { font-size: 24px; } .cta-buttons { grid-template-columns: 1fr; } .section { padding: 20px; } .section-title { font-size: 20px; } .benefits-grid { grid-template-columns: 1fr; } .reviews-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo" onclick="window.location.href='index.html'">🛍️ ROOPSHOP</div>
+            <div class="breadcrumb">
+                <a onclick="window.location.href='index.html'">Home</a> / <span>iPhone 15 Pro 256GB</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="product-hero">
+            <div class="product-image-section">
+                <span>📱</span>
+                <div class="discount-badge-large">18% OFF</div>
+            </div>
+            <div class="product-details-section">
+                <h1 class="product-title-hero">iPhone 15 Pro 256GB</h1>
+                <div class="product-rating-hero">
+                    <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+                    <span class="rating-text">4.9 (4156 reviews)</span>
+                    <span class="trust-badge">✅ Trusted by Thousands</span>
+                </div>
+                <div class="price-section-hero">
+                    <div class="price-display">
+                        <span class="price-current">₹139,999</span>
+                        <span class="price-original">₹169,999</span>
+                        <span class="savings">Save ₹30,000</span>
+                    </div>
+                    <div class="availability">✓ In Stock</div>
+                </div>
+                <div class="cta-buttons">
+                    <a href="https://amazon.in/s?k=iPhone+15+Pro" target="_blank" class="btn-primary">🔗 View on Amazon</a>
+                    <a href="https://flipkart.com/search?q=iPhone+15+Pro+256GB" target="_blank" class="btn-primary">🔗 View on Flipkart</a>
+                </div>
+                <div class="affiliate-marketplaces">
+                    <div class="marketplace-title">Available on Multiple Marketplaces:</div>
+                    <div class="marketplace-links">
+                        <a href="https://meesho.com/search?q=iPhone+15+Pro+256GB" target="_blank" class="marketplace-btn">Meesho</a>
+                        <a href="https://www.google.com/search?q=iPhone+15+Pro+256GB+official+store" target="_blank" class="marketplace-btn">Official Store</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Product Overview</h2>
+            <p class="description-text">iPhone 15 Pro features a beautiful titanium design, A17 Pro chip, and Pro camera system with advanced computational photography. 5G enabled for ultra-fast connectivity.</p>
+            <div class="trust-section">
+                <div class="trust-item"><span class="trust-item-icon">✓</span><span class="trust-item-text"><strong>100% Original</strong> - Direct from authorized sellers</span></div>
+                <div class="trust-item"><span class="trust-item-icon">✓</span><span class="trust-item-text"><strong>Warranty Included</strong> - 1-2 years manufacturer warranty</span></div>
+                <div class="trust-item"><span class="trust-item-icon">✓</span><span class="trust-item-text"><strong>Fast Delivery</strong> - Free shipping available</span></div>
+                <div class="trust-item"><span class="trust-item-icon">✓</span><span class="trust-item-text"><strong>Easy Returns</strong> - 30-day return policy</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Key Features & Benefits</h2>
+            <div class="features-list">
+                <div class="feature-item"><div class="feature-icon">⚡</div><div class="feature-content"><h4>High Performance</h4><p>Optimized for speed and smooth multitasking.</p></div></div>
+                <div class="feature-item"><div class="feature-icon">🎨</div><div class="feature-content"><h4>Premium Design</h4><p>Elegant premium build for a professional look and feel.</p></div></div>
+                <div class="feature-item"><div class="feature-icon">🔧</div><div class="feature-content"><h4>Easy Setup</h4><p>Simple setup and intuitive experience for everyday use.</p></div></div>
+                <div class="feature-item"><div class="feature-icon">💪</div><div class="feature-content"><h4>Reliable Quality</h4><p>Durable construction with long-lasting performance.</p></div></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Why Choose This Product?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card"><div class="benefit-icon">👥</div><div class="benefit-title">Trusted by Millions</div><p class="benefit-description">Join satisfied customers who rely on this product every day.</p></div>
+                <div class="benefit-card"><div class="benefit-icon">💰</div><div class="benefit-title">Best Value</div><p class="benefit-description">Competitive price with premium features and great savings.</p></div>
+                <div class="benefit-card"><div class="benefit-icon">🎯</div><div class="benefit-title">Perfect Performance</div><p class="benefit-description">Designed to deliver reliable performance across all needs.</p></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Technical Specifications</h2>
+            <div class="specs-grid">
+                <div class="spec-item"><div class="spec-label">Brand</div><div class="spec-value">Apple</div></div>
+                <div class="spec-item"><div class="spec-label">Model</div><div class="spec-value">iPhone 15 Pro</div></div>
+                <div class="spec-item"><div class="spec-label">Storage</div><div class="spec-value">256GB</div></div>
+                <div class="spec-item"><div class="spec-label">Warranty</div><div class="spec-value">2 Years</div></div>
+                <div class="spec-item"><div class="spec-label">Delivery</div><div class="spec-value">Free Shipping</div></div>
+                <div class="spec-item"><div class="spec-label">Returns</div><div class="spec-value">30-Day Money Back</div></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">What Customers Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card"><div class="review-header"><div class="review-avatar">AK</div><div class="review-info"><h4>Arun Kumar</h4><p>Verified Purchase</p></div></div><div class="review-rating">⭐⭐⭐⭐⭐</div><div class="review-text">"Excellent product! Quality is outstanding and delivery was on time. Highly recommended!"</div></div>
+                <div class="review-card"><div class="review-header"><div class="review-avatar">PR</div><div class="review-info"><h4>Priya Sharma</h4><p>Verified Purchase</p></div></div><div class="review-rating">⭐⭐⭐⭐⭐</div><div class="review-text">"Worth every penny! Best deal I found. Customer service was also helpful."</div></div>
+                <div class="review-card"><div class="review-header"><div class="review-avatar">RS</div><div class="review-info"><h4>Rajesh Singh</h4><p>Verified Purchase</p></div></div><div class="review-rating">⭐⭐⭐⭐⭐</div><div class="review-text">"Great quality product. Better than expected. Will buy again for sure!"</div></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Compare Features</h2>
+            <table class="comparison-table">
+                <thead><tr><th>Feature</th><th>This Product</th><th>Alternative</th></tr></thead>
+                <tbody>
+                    <tr><td>Quality</td><td>⭐⭐⭐⭐⭐ Premium</td><td>⭐⭐⭐⭐ Good</td></tr>
+                    <tr><td>Price</td><td>Best Deal ✓</td><td>Higher</td></tr>
+                    <tr><td>Warranty</td><td>2 Years ✓</td><td>1 Year</td></tr>
+                    <tr><td>Support</td><td>24/7 ✓</td><td>Limited</td></tr>
+                    <tr><td>Returns</td><td>30 Days ✓</td><td>15 Days</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item"><div class="faq-question" onclick="toggleFAQ(this)">Is this product original?<span class="faq-toggle">▼</span></div><div class="faq-answer"><div class="faq-text">Yes, this product is 100% original and comes from authorized sellers with warranty.</div></div></div>
+                <div class="faq-item"><div class="faq-question" onclick="toggleFAQ(this)">What is the delivery time?<span class="faq-toggle">▼</span></div><div class="faq-answer"><div class="faq-text">Delivery is usually 2-4 business days depending on your location, with free shipping available.</div></div></div>
+                <div class="faq-item"><div class="faq-question" onclick="toggleFAQ(this)">Can I return this product?<span class="faq-toggle">▼</span></div><div class="faq-answer"><div class="faq-text">Yes, most products include a 30-day return policy for a full refund if you are not satisfied.</div></div></div>
+                <div class="faq-item"><div class="faq-question" onclick="toggleFAQ(this)">What warranty does this product include?<span class="faq-toggle">▼</span></div><div class="faq-answer"><div class="faq-text">This product includes manufacturer warranty. Terms vary by product and marketplace.</div></div></div>
+                <div class="faq-item"><div class="faq-question" onclick="toggleFAQ(this)">How do I get the best deal?<span class="faq-toggle">▼</span></div><div class="faq-answer"><div class="faq-text">Check all affiliate marketplace links and choose the offer with the most savings.</div></div></div>
+            </div>
+        </div>
+
+        <div class="section" style="text-align: center; background: var(--gradient-blue); color: var(--white);">
+            <h2 style="font-size: 28px; margin-bottom: 20px;">Ready to Buy?</h2>
+            <p style="font-size: 16px; margin-bottom: 25px; opacity: 0.9;">Use the affiliate links below to purchase from trusted marketplaces.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="https://amazon.in/s?k=iPhone+15+Pro" target="_blank" class="btn-primary" style="background: var(--white); color: var(--primary-blue); border: none;">🔗 Shop on Amazon</a>
+                <a href="https://flipkart.com/search?q=iPhone+15+Pro+256GB" target="_blank" class="btn-primary" style="background: var(--white); color: var(--primary-blue); border: none;">🔗 Shop on Flipkart</a>
+                <a href="https://meesho.com/search?q=iPhone+15+Pro+256GB" target="_blank" class="btn-primary" style="background: var(--white); color: var(--primary-blue); border: none;">🔗 Shop on Meesho</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section"><h4>About ROOPSHOP</h4><p style="font-size: 14px; color: #BDBDBD; line-height: 1.6;">ROOPSHOP is your trusted affiliate marketplace for discovering the best deals on products from top retailers.</p></div>
+                <div class="footer-section"><h4>Information</h4><ul><li><a onclick="alert('Privacy Policy: ROOPSHOP does not collect any personal data.')">Privacy Policy</a></li><li><a onclick="alert('Terms: All purchases are made through affiliate links with external retailers.')">Terms & Conditions</a></li><li><a onclick="alert('Affiliate Disclaimer: We earn commissions from purchases at no extra cost to you.')">Affiliate Disclaimer</a></li><li><a onclick="alert('Contact: support@roopshop.com')">Contact Us</a></li></ul></div>
+                <div class="footer-section"><h4>Quick Links</h4><ul><li><a href="index.html">Back to Home</a></li><li><a href="index.html#trending">Trending Products</a></li><li><a href="index.html#deals">Flash Sales</a></li><li><a href="index.html#categories">Categories</a></li></ul></div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom"><div>&copy; 2026 ROOPSHOP. All rights reserved.</div><div>Affiliate Marketplace - Connecting you to the best deals</div></div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFAQ(element) { const faqItem = element.closest('.faq-item'); faqItem.classList.toggle('active'); }
+    </script>
+</body>
+</html>

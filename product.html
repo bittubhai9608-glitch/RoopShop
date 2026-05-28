@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - ROOPSHOP</title>
+    <meta name="description" content="ROOPSHOP - Professional affiliate product details page with reviews, specifications, and trusted shopping">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #2874F0;
+            --dark-blue: #1E3A8A;
+            --light-blue: #E8F0FF;
+            --white: #FFFFFF;
+            --gray-light: #F5F5F5;
+            --gray-medium: #AEAEAE;
+            --gray-dark: #212121;
+            --success-green: #31A24C;
+            --warning-orange: #FF9F43;
+            --danger-red: #E74C3C;
+            --gradient-blue: linear-gradient(135deg, #2874F0 0%, #1E3A8A 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--gray-dark);
+            background-color: var(--gray-light);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .breadcrumb {
+            color: var(--gray-medium);
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Product Hero Section */
+        .product-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-light);
+            border-radius: 12px;
+            min-height: 400px;
+            font-size: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .discount-badge-large {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--danger-red);
+            color: var(--white);
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 700;
+            z-index: 10;
+        }
+
+        .product-details-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title-hero {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gray-dark);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .product-rating-hero {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .rating-stars {
+            font-size: 16px;
+            color: #FFB800;
+            display: flex;
+            gap: 3px;
+        }
+
+        .rating-text {
+            color: var(--gray-medium);
+            font-size: 14px;
+        }
+
+        .trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #E8F5E9;
+            padding: 8px 12px;
+            border-radius: 6px;
+            color: var(--success-green);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .price-section-hero {
+            background: var(--gray-light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .price-display {
+            display: flex;
+            align-items: baseline;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .price-current {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gray-dark);
+        }
+
+        .price-original {
+            font-size: 18px;
+            color: var(--gray-medium);
+            text-decoration: line-through;
+        }
+
+        .savings {
+            color: var(--success-green);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .availability {
+            color: var(--success-green);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .cta-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary {
+            padding: 15px 20px;
+            background: var(--gradient-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(40, 116, 240, 0.3);
+        }
+
+        .btn-secondary {
+            padding: 15px 20px;
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-blue);
+        }
+
+        .affiliate-marketplaces {
+            background: var(--light-blue);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .marketplace-title {
+            font-size: 12px;
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .marketplace-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .marketplace-btn {
+            padding: 8px 12px;
+            background: var(--white);
+            border: 1px solid var(--primary-blue);
+            border-radius: 4px;
+            color: var(--primary-blue);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .marketplace-btn:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* Product Description */
+        .section {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gray-dark);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .description-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--gray-dark);
+            margin-bottom: 20px;
+        }
+
+        /* Features Section */
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            background: var(--gray-light);
+            border-radius: 8px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .feature-content h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-dark);
+            margin-bottom: 5px;
+        }
+
+        .feature-content p {
+            font-size: 13px;
+            color: var(--gray-medium);
+            line-height: 1.5;
+        }
+
+        /* Trust Section */
+        .trust-section {
+            background: linear-gradient(135deg, #E8F0FF 0%, #F3F7FF 100%);
+            border-left: 4px solid var(--primary-blue);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .trust-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .trust-item-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .trust-item-text {
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .benefit-card {
+            background: var(--gray-light);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .benefit-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(40, 116, 240, 0.1);
+        }
+
+        .benefit-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-dark);
+            margin-bottom: 10px;
+        }
+
+        .benefit-description {
+            font-size: 14px;
+            color: var(--gray-medium);
+            line-height: 1.6;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background: var(--gray-light);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .review-info h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-dark);
+            margin-bottom: 3px;
+        }
+
+        .review-info p {
+            font-size: 12px;
+            color: var(--gray-medium);
+        }
+
+        .review-rating {
+            color: #FFB800;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--gray-dark);
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .comparison-table th {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .comparison-table td {
+            font-size: 14px;
+            color: var(--gray-dark);
+        }
+
+        .comparison-table tr:hover {
+            background: var(--gray-light);
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 700px;
+        }
+
+        .faq-item {
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 16px;
+            background: var(--gray-light);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--gray-dark);
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .faq-question:hover {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .faq-toggle {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--white);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 16px;
+        }
+
+        .faq-text {
+            font-size: 14px;
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+
+        /* Specifications */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .spec-item {
+            background: var(--gray-light);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .spec-label {
+            font-size: 12px;
+            color: var(--gray-medium);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .spec-value {
+            font-size: 15px;
+            color: var(--gray-dark);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-dark);
+            color: var(--white);
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #BDBDBD;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-blue);
+        }
+
+        .footer-divider {
+            border-top: 1px solid #424242;
+            margin: 30px 0;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            color: #BDBDBD;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-hero {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .product-image-section {
+                min-height: 300px;
+                font-size: 80px;
+            }
+
+            .product-title-hero {
+                font-size: 22px;
+            }
+
+            .price-current {
+                font-size: 24px;
+            }
+
+            .cta-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .features-list {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 12px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .breadcrumb {
+                flex-basis: 100%;
+                order: 2;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .product-title-hero {
+                font-size: 18px;
+            }
+
+            .price-current {
+                font-size: 20px;
+            }
+
+            .discount-badge-large {
+                font-size: 14px;
+                padding: 8px 14px;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo" onclick="window.location.href='index.html'">🛍️ ROOPSHOP</div>
+            <div class="breadcrumb">
+                <a onclick="window.location.href='index.html'">Home</a> / <span id="breadcrumbProduct">Product</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Product Hero Section -->
+        <div class="product-hero">
+            <div class="product-image-section">
+                <span id="productImage">📱</span>
+                <div class="discount-badge-large" id="discountBadge">20% OFF</div>
+            </div>
+            <div class="product-details-section">
+                <h1 class="product-title-hero" id="productTitle">Product Title</h1>
+                
+                <div class="product-rating-hero">
+                    <div class="rating-stars" id="productRating">⭐⭐⭐⭐⭐</div>
+                    <span class="rating-text" id="ratingText">5.0 (2,543 reviews)</span>
+                    <span class="trust-badge">✅ Trusted by Thousands</span>
+                </div>
+
+                <div class="price-section-hero">
+                    <div class="price-display">
+                        <span class="price-current" id="priceNew">₹29,999</span>
+                        <span class="price-original" id="priceOld">₹39,999</span>
+                        <span class="savings" id="savings">Save ₹10,000</span>
+                    </div>
+                    <div class="availability" id="availability">✓ In Stock</div>
+                </div>
+
+                <div class="cta-buttons">
+                    <button class="btn-primary" id="btnAmazon">🔗 View on Amazon</button>
+                    <button class="btn-primary" id="btnFlipkart">🔗 View on Flipkart</button>
+                </div>
+
+                <div class="affiliate-marketplaces">
+                    <div class="marketplace-title">Available on Multiple Marketplaces:</div>
+                    <div class="marketplace-links">
+                        <button class="marketplace-btn" id="btnMeesho">Meesho</button>
+                        <button class="marketplace-btn" id="btnOfficial">Official Store</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Description -->
+        <div class="section">
+            <h2 class="section-title">Product Overview</h2>
+            <p class="description-text" id="productDescription">
+                Experience premium quality and innovation with this professional-grade product. Designed with cutting-edge technology and superior craftsmanship, it delivers exceptional performance and reliability for everyday use.
+            </p>
+            
+            <div class="trust-section">
+                <div class="trust-item">
+                    <span class="trust-item-icon">✓</span>
+                    <span class="trust-item-text"><strong>100% Original</strong> - Direct from authorized sellers</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-item-icon">✓</span>
+                    <span class="trust-item-text"><strong>Warranty Included</strong> - 1-2 years manufacturer warranty</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-item-icon">✓</span>
+                    <span class="trust-item-text"><strong>Fast Delivery</strong> - Free shipping available</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-item-icon">✓</span>
+                    <span class="trust-item-text"><strong>Easy Returns</strong> - 30-day return policy</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Features -->
+        <div class="section">
+            <h2 class="section-title">Key Features & Benefits</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-content">
+                        <h4>High Performance</h4>
+                        <p>Advanced technology delivers superior performance and efficiency</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-content">
+                        <h4>Premium Design</h4>
+                        <p>Sleek and modern design with attention to detail</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔧</div>
+                    <div class="feature-content">
+                        <h4>Easy to Use</h4>
+                        <p>Intuitive interface and simple setup process</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💪</div>
+                    <div class="feature-content">
+                        <h4>Durable Quality</h4>
+                        <p>Built to last with premium materials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Benefits -->
+        <div class="section">
+            <h2 class="section-title">Why Choose This Product?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">👥</div>
+                    <div class="benefit-title">Trusted by Millions</div>
+                    <p class="benefit-description">Join millions of satisfied customers worldwide who rely on this quality product daily</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">💰</div>
+                    <div class="benefit-title">Best Value</div>
+                    <p class="benefit-description">Exceptional quality at competitive prices with regular discounts and offers</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <div class="benefit-title">Perfect Performance</div>
+                    <p class="benefit-description">Consistently delivers reliable performance for every use case</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Specifications -->
+        <div class="section">
+            <h2 class="section-title">Technical Specifications</h2>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <div class="spec-label">Brand</div>
+                    <div class="spec-value" id="specBrand">Premium Brand</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Model</div>
+                    <div class="spec-value" id="specModel">Latest Model</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Warranty</div>
+                    <div class="spec-value">2 Years</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Seller</div>
+                    <div class="spec-value">Authorized Retailers</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Delivery</div>
+                    <div class="spec-value">Free Shipping</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-label">Returns</div>
+                    <div class="spec-value">30-Day Money Back</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Reviews -->
+        <div class="section">
+            <h2 class="section-title">What Customers Say</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">AK</div>
+                        <div class="review-info">
+                            <h4>Arun Kumar</h4>
+                            <p>Verified Purchase</p>
+                        </div>
+                    </div>
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"Excellent product! Quality is outstanding and delivery was on time. Highly recommended!"</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">PR</div>
+                        <div class="review-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Verified Purchase</p>
+                        </div>
+                    </div>
+                    <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                    <div class="review-text">"Worth every penny! Best deal I found. Customer service was also helpful."</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">RS</div>
+                        <div class="review-info">
+                            <h4>Rajesh Singh</h4>
+                            <p>Verified Purchase</p>
+                        </div>
+                    </div>
+                    <div class="review-rating">⭐⭐⭐⭐</div>
+                    <div class="review-text">"Great quality product. Better than expected. Will buy again for sure!"</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Section -->
+        <div class="section">
+            <h2 class="section-title">Compare Features</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>This Product</th>
+                        <th>Alternative</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Quality</td>
+                        <td>⭐⭐⭐⭐⭐ Premium</td>
+                        <td>⭐⭐⭐⭐ Good</td>
+                    </tr>
+                    <tr>
+                        <td>Price</td>
+                        <td>Best Deal ✓</td>
+                        <td>Higher</td>
+                    </tr>
+                    <tr>
+                        <td>Warranty</td>
+                        <td>2 Years ✓</td>
+                        <td>1 Year</td>
+                    </tr>
+                    <tr>
+                        <td>Customer Support</td>
+                        <td>24/7 ✓</td>
+                        <td>Limited</td>
+                    </tr>
+                    <tr>
+                        <td>Return Policy</td>
+                        <td>30 Days ✓</td>
+                        <td>15 Days</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Is this product original?
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-text">Yes, this product is 100% original and comes directly from authorized sellers. It includes manufacturer warranty and comes with original packaging and documentation.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        What is the delivery time?
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-text">Most products qualify for free and fast delivery. Standard delivery is 2-4 business days depending on your location. Express delivery options are also available.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Can I return this product?
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-text">Yes! All products come with a 30-day money-back return policy. If you're not satisfied, you can initiate a return within 30 days of purchase for a full refund.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        What warranty does this product include?
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-text">This product includes 1-2 years of manufacturer warranty depending on the category. Warranty covers manufacturing defects and hardware failures. Accidental damage is not covered.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        How do I get the best deal?
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-text">This price is already competitive across all major marketplaces. You can compare prices on Amazon, Flipkart, Meesho, and official stores using the buttons provided. Look for additional discounts during flash sales.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="section" style="text-align: center; background: var(--gradient-blue); color: var(--white);">
+            <h2 style="font-size: 28px; margin-bottom: 20px;">Ready to Purchase?</h2>
+            <p style="font-size: 16px; margin-bottom: 25px; opacity: 0.9;">Click below to shop from trusted marketplaces. Compare prices and get the best deal!</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary" id="finalBtnAmazon" style="background: var(--white); color: var(--primary-blue); border: none;">🔗 Shop on Amazon</button>
+                <button class="btn-primary" id="finalBtnFlipkart" style="background: var(--white); color: var(--primary-blue); border: none;">🔗 Shop on Flipkart</button>
+                <button class="btn-primary" id="finalBtnMeesho" style="background: var(--white); color: var(--primary-blue); border: none;">🔗 Shop on Meesho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>About ROOPSHOP</h4>
+                    <p style="font-size: 14px; color: #BDBDBD; line-height: 1.6;">
+                        ROOPSHOP is your trusted affiliate marketplace for discovering the best deals on products from top retailers.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a onclick="alert('Privacy Policy: ROOPSHOP does not collect any personal data.')">Privacy Policy</a></li>
+                        <li><a onclick="alert('Terms: All purchases are made through affiliate links with external retailers.')">Terms & Conditions</a></li>
+                        <li><a onclick="alert('Affiliate Disclaimer: We earn commissions from purchases at no extra cost to you.')">Affiliate Disclaimer</a></li>
+                        <li><a onclick="alert('Contact: support@roopshop.com')">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Back to Home</a></li>
+                        <li><a href="index.html#trending">Trending Products</a></li>
+                        <li><a href="index.html#deals">Flash Sales</a></li>
+                        <li><a href="index.html#categories">Categories</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 ROOPSHOP. All rights reserved.</div>
+                <div>Affiliate Marketplace - Connecting you to the best deals</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product Database
+        const products = [
+            {
+                id: 1,
+                title: "Samsung Galaxy S24 Ultra 256GB",
+                category: "Mobiles",
+                price: 129999,
+                oldPrice: 159999,
+                rating: 4.8,
+                reviews: 2543,
+                image: "📱",
+                affiliateLink: "https://amazon.in/s?k=Samsung+Galaxy+S24",
+                description: "The Samsung Galaxy S24 Ultra features cutting-edge technology with a stunning 6.8-inch Dynamic AMOLED display, 200MP main camera, and powerful Snapdragon processor. Perfect for photography, gaming, and productivity.",
+                brand: "Samsung",
+                model: "Galaxy S24 Ultra"
+            },
+            {
+                id: 2,
+                title: "MacBook Air M3 13-inch",
+                category: "Laptops",
+                price: 129999,
+                oldPrice: 159999,
+                rating: 4.9,
+                reviews: 1892,
+                image: "💻",
+                affiliateLink: "https://amazon.in/s?k=MacBook+Air+M3",
+                description: "MacBook Air M3 delivers exceptional performance with blazing-fast SSD, 16-core GPU, and all-day battery life. Weighing just 1.24kg, it's perfect for professionals on the go.",
+                brand: "Apple",
+                model: "MacBook Air M3"
+            },
+            {
+                id: 3,
+                title: "Sony WH-1000XM5 Headphones",
+                category: "Electronics",
+                price: 29999,
+                oldPrice: 39999,
+                rating: 4.7,
+                reviews: 5421,
+                image: "🎧",
+                affiliateLink: "https://flipkart.com/search?q=Sony+WH-1000XM5",
+                description: "Experience premium audio with industry-leading noise cancellation, 30-hour battery life, and premium sound quality. These headphones are perfect for music enthusiasts and travelers.",
+                brand: "Sony",
+                model: "WH-1000XM5"
+            },
+            {
+                id: 4,
+                title: "Nike Air Max 90 Running Shoes",
+                category: "Fashion",
+                price: 8999,
+                oldPrice: 12999,
+                rating: 4.6,
+                reviews: 3214,
+                image: "👟",
+                affiliateLink: "https://flipkart.com/search?q=Nike+Air+Max+90",
+                description: "Classic Nike Air Max 90 with premium comfort and durability. Features Air cushioning and sleek design perfect for daily wear and athletic activities.",
+                brand: "Nike",
+                model: "Air Max 90"
+            },
+            {
+                id: 5,
+                title: "iPhone 15 Pro 256GB",
+                category: "Mobiles",
+                price: 139999,
+                oldPrice: 169999,
+                rating: 4.9,
+                reviews: 4156,
+                image: "📱",
+                affiliateLink: "https://amazon.in/s?k=iPhone+15+Pro",
+                description: "iPhone 15 Pro features a beautiful titanium design, A17 Pro chip, and Pro camera system with advanced computational photography. 5G enabled for ultra-fast connectivity.",
+                brand: "Apple",
+                model: "iPhone 15 Pro"
+            },
+            {
+                id: 6,
+                title: "ASUS TUF Gaming Laptop RTX 4060",
+                category: "Gaming",
+                price: 89999,
+                oldPrice: 119999,
+                rating: 4.8,
+                reviews: 2890,
+                image: "🎮",
+                affiliateLink: "https://flipkart.com/search?q=ASUS+TUF+Gaming+Laptop",
+                description: "Powerful gaming laptop with RTX 4060 graphics, Intel Core i7 processor, 16GB RAM, and 512GB SSD. Built for high-performance gaming and creative work.",
+                brand: "ASUS",
+                model: "TUF Gaming"
+            },
+            {
+                id: 7,
+                title: "Dyson V15 Vacuum Cleaner",
+                category: "Home",
+                price: 59999,
+                oldPrice: 79999,
+                rating: 4.7,
+                reviews: 1456,
+                image: "🏠",
+                affiliateLink: "https://amazon.in/s?k=Dyson+V15+Vacuum",
+                description: "Advanced Dyson V15 with laser technology to detect dust and intelligent sensor. Cordless convenience with powerful suction for pet hair and all floor types.",
+                brand: "Dyson",
+                model: "V15"
+            },
+            {
+                id: 8,
+                title: "Philips Sonicare Electric Toothbrush",
+                category: "Health",
+                price: 4499,
+                oldPrice: 6999,
+                rating: 4.5,
+                reviews: 2187,
+                image: "💊",
+                affiliateLink: "https://amazon.in/s?k=Philips+Sonicare+Toothbrush",
+                description: "Professionally inspired Philips Sonicare removes more plaque with intelligent sensors and multiple cleaning modes. USB rechargeable with 2-week battery life.",
+                brand: "Philips",
+                model: "Sonicare"
+            },
+            {
+                id: 9,
+                title: "Loreal Paris Face Serum",
+                category: "Beauty",
+                price: 1299,
+                oldPrice: 1899,
+                rating: 4.4,
+                reviews: 1623,
+                image: "💄",
+                affiliateLink: "https://meesho.com/search?q=Loreal+Paris+Serum",
+                description: "L'Oreal Paris advanced serum with hyaluronic acid and vitamin E. Moisturizes and rejuvenates skin for a youthful glow. Suitable for all skin types.",
+                brand: "L'Oreal",
+                model: "Face Serum"
+            },
+            {
+                id: 10,
+                title: "Oneplus 12 5G 256GB",
+                category: "Mobiles",
+                price: 49999,
+                oldPrice: 64999,
+                rating: 4.7,
+                reviews: 3245,
+                image: "📱",
+                affiliateLink: "https://flipkart.com/search?q=Oneplus+12",
+                description: "OnePlus 12 5G delivers incredible speed with Snapdragon 8 Gen 3, 120Hz display, and fast charging. Perfect balance of performance and affordability.",
+                brand: "OnePlus",
+                model: "12 5G"
+            }
+        ];
+
+        // Get product from URL
+        function getProductId() {
+            const params = new URLSearchParams(window.location.search);
+            return parseInt(params.get('id'));
+        }
+
+        // Load product details
+        function loadProductDetails() {
+            const productId = getProductId();
+            const product = products.find(p => p.id === productId);
+
+            if (!product) {
+                document.body.innerHTML = '<h1>Product not found!</h1>';
+                return;
+            }
+
+            // Update breadcrumb
+            document.getElementById('breadcrumbProduct').textContent = product.title;
+
+            // Update product info
+            document.getElementById('productImage').textContent = product.image;
+            document.getElementById('productTitle').textContent = product.title;
+            document.getElementById('priceNew').textContent = `₹${product.price.toLocaleString()}`;
+            document.getElementById('priceOld').textContent = `₹${product.oldPrice.toLocaleString()}`;
+            document.getElementById('savings').textContent = `Save ₹${(product.oldPrice - product.price).toLocaleString()}`;
+            
+            document.getElementById('productRating').textContent = `${'⭐'.repeat(Math.round(product.rating))}`;
+            document.getElementById('ratingText').textContent = `${product.rating} (${product.reviews.toLocaleString()} reviews)`;
+            document.getElementById('productDescription').textContent = product.description;
+            
+            const discount = Math.round((1 - product.price/product.oldPrice) * 100);
+            document.getElementById('discountBadge').textContent = `${discount}% OFF`;
+
+            // Set specifications
+            document.getElementById('specBrand').textContent = product.brand;
+            document.getElementById('specModel').textContent = product.model;
+
+            // Setup affiliate buttons
+            const affiliateLinks = {
+                amazon: product.affiliateLink,
+                flipkart: `https://flipkart.com/search?q=${encodeURIComponent(product.title)}`,
+                meesho: `https://meesho.com/search?q=${encodeURIComponent(product.title)}`,
+                official: `https://www.google.com/search?q=${encodeURIComponent(product.title + ' official website')}`
+            };
+
+            // Setup CTA buttons
+            ['btnAmazon', 'finalBtnAmazon'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.onclick = () => openAffiliate(affiliateLinks.amazon);
+            });
+
+            ['btnFlipkart', 'finalBtnFlipkart'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.onclick = () => openAffiliate(affiliateLinks.flipkart);
+            });
+
+            ['btnMeesho', 'finalBtnMeesho'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.onclick = () => openAffiliate(affiliateLinks.meesho);
+            });
+
+            document.getElementById('btnOfficial').onclick = () => openAffiliate(affiliateLinks.official);
+        }
+
+        function openAffiliate(url) {
+            window.open(url, '_blank');
+        }
+
+        // Toggle FAQ
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            faqItem.classList.toggle('active');
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', loadProductDetails);
+    </script>
+</body>
+</html>
